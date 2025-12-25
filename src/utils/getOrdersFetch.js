@@ -1,16 +1,6 @@
 
 const shopDomain = process.env['SHOP_DOMAIN'] || '';
-const apiKey = process.env['X-API-KEY-EXTERNAL'] || '';
-
-if (!shopDomain) {
-    console.error('SHOP_DOMAIN env should be set');
-    throw new Error('SHOP_DOMAIN env should be set');
-}
-
-if (!apiKey) {
-    console.error('X-API-KEY-EXTERNAL env should be set');
-    throw new Error('X-API-KEY-EXTERNAL env should be set');
-}
+const apiKey = process.env['X_API_KEY_EXTERNAL'] || '';
 
 const getOrdersFetch = async (params) => {
     let resultsPage = 0;
@@ -42,7 +32,7 @@ const getOrdersFetch = async (params) => {
             resultsPage++;
         } while (resultsPage <= (data?.resultsNumberPage || 0));
     } catch (error) {
-        console.error('Failed until getting orders from the shop')
+        console.error('Getting orders from the shop was failed')
     }
 
     return orders;

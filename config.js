@@ -1,6 +1,6 @@
 const config = {
     shopDomain: process.env['SHOP_DOMAIN'],
-    dbUrl: 'mongodb://mongo:27017',
+    dbUrl: process.env['DB_URL'],
     dbName: 'myDb'
 }
 

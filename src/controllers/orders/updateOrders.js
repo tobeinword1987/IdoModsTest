@@ -8,13 +8,13 @@ const updateOrders = async () => {
 
     //find orders from DB where orderStatus is not in ['finished', 'lost', 'false']
     try {
-        const freshOrderIdsObj = await ordersCollection
+        freshOrderIds = await ordersCollection
             .find({ 'orderDetails.orderStatus': { '$in': ['finished', 'lost', 'false'] } })
             .project({ orderId: 1, _id: 0 })
             .toArray();
 
-        freshOrderIdsObj.forEach(freshOrder => {
-            freshOrderIds.push(freshOrder.orderId);
+        freshOrderIds = freshOrderIds.map(freshOrder => {
+            return freshOrder.orderId;
         })
 
     } catch (error) {

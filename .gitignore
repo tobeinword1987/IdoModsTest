@@ -1,6 +1,8 @@
 # dependencies
 node_modules/
 
-# .env
+src/reports/
+
+.env
 
 package-lock.json

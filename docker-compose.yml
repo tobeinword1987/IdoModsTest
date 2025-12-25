@@ -6,7 +6,8 @@ services:
       - "27017:27017"
 
   api-server:
-    image: api-server
+    build: .
+    # image: api-server
     ports:
       - "8000:3000"
     depends_on:

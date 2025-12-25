@@ -6,11 +6,29 @@ const { addNewOrders } = require('./controllers/orders/addNewOrders');
 const { fillDb } = require('./controllers/orders/fillDb');
 const { updateOrders } = require('./controllers/orders/updateOrders');
 
-const timeDelay = process.env['TIME_DELAY_MS'] || 60000;
+const timeDelay = process.env['TIME_DELAY_MS'];
+const apiKeyInt = process.env['X_API_KEY_INTERNAL'];
+const shopDomain = process.env['SHOP_DOMAIN'] || '';
+const apiKeyExt = process.env['X_API_KEY_EXTERNAL'] || '';
 
 if (!timeDelay) {
     console.error('TIME_DELAY_MS env should be set');
     throw new Error('TIME_DELAY_MS env should be set');
+}
+
+if (!apiKeyInt) {
+  console.error('X_API_KEY_INTERNAL env should be set');
+  throw new Error('X_API_KEY_INTERNAL env should be set');
+}
+
+if (!shopDomain) {
+    console.error('SHOP_DOMAIN env should be set');
+    throw new Error('SHOP_DOMAIN env should be set');
+}
+
+if (!apiKeyExt) {
+    console.error('X_API_KEY_EXTERNAL env should be set');
+    throw new Error('X_API_KEY_EXTERNAL env should be set');
 }
 
 const app = express();

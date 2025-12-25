@@ -30,7 +30,7 @@ const addNewOrders = async () => {
             await ordersCollection.insertMany(orders);
             console.log('New orders were added')
         } else {
-            console.log('There is no new orders')
+            console.log('There are no new orders')
         }
 
     } catch (error) {
