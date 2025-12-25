@@ -28,3 +28,7 @@ docker compose up
 </ol>
 </li>
 </ul>
+
+## For getting .csv reports from browser
+
+Please use this endpoint, with the query parameter apiKey. It is hashed and allows making requests from browser without using headers: https://localhost:8000/orders?minWorth=x&maxWorth=y&apiKey=haskedApiKey
