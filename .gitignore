@@ -3,6 +3,7 @@ node_modules/
 
 src/reports/
 
-.env
+# In real life .env will be added here, it is commented just for demo purposes
+# .env
 
 package-lock.json

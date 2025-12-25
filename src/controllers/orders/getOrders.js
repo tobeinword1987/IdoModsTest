@@ -83,7 +83,9 @@ const getOrders = async (req, res) => {
 
         if (!orders) {
             res.statusCode = 404;
-            res.send('Order was not found');
+            res.send({
+                message: 'Orders were not found'
+            });
         } else {
             const productsArrayData = [];
             const header = ['orderId', 'productId', 'productName', 'productQuantity', 'productOrderPrice', 'totalPrice'];

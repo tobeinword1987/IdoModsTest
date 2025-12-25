@@ -11,11 +11,8 @@ const updateOrders = async () => {
         freshOrderIds = await ordersCollection
             .find({ 'orderDetails.orderStatus': { '$in': ['finished', 'lost', 'false'] } })
             .project({ orderId: 1, _id: 0 })
-            .toArray();
-
-        freshOrderIds = freshOrderIds.map(freshOrder => {
-            return freshOrder.orderId;
-        })
+            .toArray()
+            .map(freshOrder => freshOrder.orderId);
 
     } catch (error) {
         console.error('Getting fresh orders failed', error);

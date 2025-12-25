@@ -32,7 +32,7 @@ const getOrdersFetch = async (params) => {
             resultsPage++;
         } while (resultsPage <= (data?.resultsNumberPage || 0));
     } catch (error) {
-        console.error('Getting orders from the shop was failed')
+        console.error('Getting orders from the shop failed')
     }
 
     return orders;
