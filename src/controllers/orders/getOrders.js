@@ -96,7 +96,14 @@ const getOrders = async (req, res) => {
             const filePath = path.join(process.cwd(), 'src/reports', 'report.csv')
             writeToFile(filePath, csvFormatData);
             res.statusCode = 200;
-            res.send(orders);
+            res.sendFile(filePath, (err) => {
+                if (err) {
+                    console.error('Error sending report with orders:', err);
+                    res.status(500).send('Error sending report with orders:');
+                } else {
+                    console.log('Sent:', 'report.csv');
+                }
+            });
         }
     } catch (error) {
         res.statusCode = 500;
