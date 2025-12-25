@@ -8,7 +8,7 @@ NodeJs, Mongo
 
 ## Build image
 
-docker build -t api-server . 
+docker build -t idoselltest-api-server .  
 
 ## Run containers
 

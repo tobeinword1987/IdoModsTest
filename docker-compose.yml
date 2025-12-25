@@ -7,8 +7,9 @@ services:
 
   api-server:
     build: .
-    # image: api-server
     ports:
       - "8000:3000"
     depends_on:
       - mongo
+    volumes:
+      - ./src/reports:/app/src/reports
