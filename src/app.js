@@ -6,7 +6,7 @@ const { addNewOrders } = require('./controllers/orders/addNewOrders');
 const { fillDb } = require('./controllers/orders/fillDb');
 const { updateOrders } = require('./controllers/orders/updateOrders');
 
-const timeDelay = process.env['TIME_DELAY_MS'];
+const timeDelay = Number(process.env['TIME_DELAY_MS']);
 const apiKeyInt = process.env['X_API_KEY_INTERNAL'];
 const shopDomain = process.env['SHOP_DOMAIN'] || '';
 const apiKeyExt = process.env['X_API_KEY_EXTERNAL'] || '';
@@ -17,8 +17,8 @@ if (!timeDelay) {
 }
 
 if (!apiKeyInt) {
-  console.error('X_API_KEY_INTERNAL env should be set');
-  throw new Error('X_API_KEY_INTERNAL env should be set');
+    console.error('X_API_KEY_INTERNAL env should be set');
+    throw new Error('X_API_KEY_INTERNAL env should be set');
 }
 
 if (!shopDomain) {

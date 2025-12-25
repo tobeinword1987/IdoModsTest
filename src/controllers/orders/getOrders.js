@@ -11,14 +11,14 @@ const getOrders = async (req, res) => {
 
     if ((minWorth && !min) || (maxWorth && !max)) {
         res.statusCode = 400;
-        res.send('minWorth and max should be numbers greater than 0');
+        res.send('minWorth and maxWorth should be numbers greater than 0');
         return;
     }
 
     try {
         const costOfEachProductAgg = {
             $addFields: {
-                totalCost: {
+                totalProductPrice: {
                     $map: {
                         input: '$orderDetails.productsResults',
                         as: 'product',
@@ -34,44 +34,45 @@ const getOrders = async (req, res) => {
 
         const totalCostValueAgg = {
             $addFields: {
-                totalCostValue: {
-                    $sum: '$totalCost'
+                totalOrderPrice: {
+                    $sum: '$totalProductPrice'
                 }
             }
         };
 
-        const matchConditionsAgg = {
-            $match: {
-                '$and': []
-            }
-        }
-
         const projectAgg = {
             $project: {
-                totalCost: 0,
-                totalCostValue: 0
+                totalProductPrice: 0,
+                totalOrderPrice: 0
             }
-        }
-
-        if (min) {
-            matchConditionsAgg['$match']['$and'].push({
-                totalCostValue: {
-                    $gte: min
-                }
-            });
-        }
-
-        if (max) {
-            matchConditionsAgg['$match']['$and'].push({
-                totalCostValue: {
-                    $lte: max
-                }
-            });
         }
 
         const agg = [costOfEachProductAgg, totalCostValueAgg]
 
+        const conditions = [];
         if (min || max) {
+            if (min) {
+                conditions.push({
+                    totalOrderPrice: {
+                        $gte: min
+                    }
+                });
+            }
+
+            if (max) {
+                conditions.push({
+                    totalOrderPrice: {
+                        $lte: max
+                    }
+                });
+            }
+
+            const matchConditionsAgg = {
+                $match: {
+                    '$and': conditions
+                }
+            }
+
             agg.push(matchConditionsAgg);
         }
 

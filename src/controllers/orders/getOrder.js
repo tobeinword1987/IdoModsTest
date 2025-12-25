@@ -9,22 +9,26 @@ const getOrder = async (req, res) => {
         const filter = {
             orderId
         };
-        const cursor = await ordersCollection
+        const orders = await ordersCollection
             .find(filter)
             .project({ _id: 0 })
             .toArray();
-        const order = cursor[0];
+        const order = orders[0];
 
         if (!order) {
             res.statusCode = 404;
-            res.send('Order was not found');
+            res.send({
+                message: 'Order was not found'
+            });
         } else {
             res.statusCode = 200;
             res.send(order);
         }
     } catch (error) {
         res.statusCode = 500;
-        res.send('Getting order failed');
+        res.send({
+            message: 'Getting order failed'
+        });
         console.error('Getting order failed', error);
     }
 

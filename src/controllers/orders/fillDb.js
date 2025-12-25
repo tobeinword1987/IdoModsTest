@@ -10,7 +10,7 @@ const fillDb = async () => {
         console.error('Adding initial orders to the DB failed', error);
     }
 
-    console.log('Database was fullfilled with existing orders')
+    console.log('Database was filled with existing orders')
 }
 
 module.exports = {
