@@ -29,3 +29,7 @@ docker compose up
 ## For getting .csv reports from browser
 
 Please use this endpoint with the query parameter apiKey. It is hashed and allows making requests from browser without using headers: http://localhost:8000/orders?minWorth=x&maxWorth=y&apiKey=97e3389720a6aacb5dc0025df36ae6be
+
+## SWAGGER API
+
+http://localhost:8000/api-docs
