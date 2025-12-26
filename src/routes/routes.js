@@ -12,7 +12,8 @@ const checkAuth = (req, res, next) => {
   const apiKeyQuery = req.query['apiKey'] || '';
   //In real app, api key will be based on users which will use this app.
   // Each user will have it's own key, also jwt will be checked here
-  if (req.headers['x-api-key'] !== apiKey) {
+
+  if (!req.path.startsWith('/api-docs') && (req.headers['x-api-key'] !== apiKey)) {
     if (((req.url.split('?')[0] === '/orders') && (hashedApiKey !== apiKeyQuery)) || (req.url.split('?')[0] !== '/orders')) {
       res.statusCode = 401;
       res.send({

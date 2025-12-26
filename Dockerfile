@@ -6,4 +6,5 @@ RUN npm install
 COPY config.js .
 COPY .env .
 COPY ./src ./src
+COPY swagger-output.json .
 CMD ["node", "./src/app.js"]

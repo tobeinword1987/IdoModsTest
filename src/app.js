@@ -1,5 +1,7 @@
 require('dotenv').config();
 const express = require('express');
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('../swagger-output.json');
 const routes = require('./routes/routes');
 const { connectDbClient } = require('./db/dbConnection');
 const { addNewOrders } = require('./controllers/orders/addNewOrders');
@@ -34,7 +36,15 @@ if (!apiKeyExt) {
 const app = express();
 const port = 3000;
 
-app.use('/', routes);
+app.use('/', routes
+    /*
+        #swagger.security = [{
+            "apiKeyAuth": []
+        }]
+    */
+);
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 const run = async () => {
     await connectDbClient();
